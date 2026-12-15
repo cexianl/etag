@@ -244,13 +244,15 @@ class CommandInterface(object):
         else:
             set_bootloader_pin(1 if not dtr_active_high else 0)
             set_reset_pin(0)
+            time.sleep(0.01)
             set_reset_pin(1)
+            time.sleep(0.05)
 
             set_reset_pin(0)
             # Make sure the pin is still asserted when the chip
             # comes out of reset. This fixes an issue where
             # there wasn't enough delay here on Mac.
-            time.sleep(0.002)
+            time.sleep(0.05)
             set_bootloader_pin(0 if not dtr_active_high else 1)
 
         # Some boards have a co-processor that detects this sequence here and

@@ -114,6 +114,33 @@ bool epdShowText(const char *text) {
   return true;
 }
 
+bool epdShowRaw1bpp(const uint8_t *data, size_t len) {
+  if (data == NULL) return false;
+  epdInit();
+  uint32_t imageSize = getImageSize();
+  if (len != imageSize) {
+    epdDeinit();
+    return false;
+  }
+  bbepFill(&disp, BBEP_WHITE, PLANE_DUPLICATE);
+  yield();
+  bbepStartWrite(&disp, PLANE_0);
+  uint8_t chunk[256];
+  for (size_t offset = 0; offset < len; offset += sizeof(chunk)) {
+    size_t n = len - offset;
+    if (n > sizeof(chunk)) n = sizeof(chunk);
+    for (size_t i = 0; i < n; ++i) {
+      chunk[i] = (uint8_t)~data[offset + i];
+    }
+    yield();
+    bbepWriteData(&disp, chunk, (int)n);
+  }
+  epdRefresh();
+  bool ok = !bbepIsBusy(&disp);
+  epdDeinit();
+  return ok;
+}
+
 #ifdef NFC_BADGE
 static void epdDrawBitmap(const uint8_t *pixels, unsigned width, unsigned height,
                           int left, int top, int scale) {
