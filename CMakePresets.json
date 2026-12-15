@@ -1,0 +1,16 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "debug", "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "toolchainFile": "${sourceDir}/cmake/arm.cmake",
+      "cacheVariables": {"CMAKE_BUILD_TYPE":"Debug","CMAKE_EXPORT_COMPILE_COMMANDS":"ON"}
+    },
+    {"name":"release","inherits":"debug","cacheVariables":{"CMAKE_BUILD_TYPE":"MinSizeRel"}}
+  ],
+  "buildPresets": [
+    {"name":"debug","configurePreset":"debug"},
+    {"name":"release","configurePreset":"release"}
+  ]
+}

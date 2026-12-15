@@ -1,0 +1,7 @@
+/build/
+*/.venv/*
+/backups/
+.DS_Store
+__pycache__/
+/.toolchain/
+.vscode/

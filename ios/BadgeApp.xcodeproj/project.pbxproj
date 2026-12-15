@@ -1,0 +1,350 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000000000000000000001 /* BadgeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* BadgeApp.swift */; };
+		A10000000000000000000002 /* BadgeEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000002 /* BadgeEditorView.swift */; };
+		A10000000000000000000003 /* BadgeArtwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* BadgeArtwork.swift */; };
+		A10000000000000000000004 /* BadgePayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000004 /* BadgePayload.swift */; };
+		A10000000000000000000005 /* BadgeNFCWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000005 /* BadgeNFCWriter.swift */; };
+		A10000000000000000000009 /* AvatarArtwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000009 /* AvatarArtwork.swift */; };
+		A1000000000000000000000A /* AvatarCropView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000A /* AvatarCropView.swift */; };
+		B10000000000000000000001 /* BadgeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* BadgeApp.swift */; };
+		B10000000000000000000002 /* BadgeEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000002 /* BadgeEditorView.swift */; };
+		B10000000000000000000003 /* BadgeArtwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* BadgeArtwork.swift */; };
+		B10000000000000000000004 /* BadgePayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000004 /* BadgePayload.swift */; };
+		B10000000000000000000005 /* BadgeNFCWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000005 /* BadgeNFCWriter.swift */; };
+		B10000000000000000000009 /* AvatarArtwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000009 /* AvatarArtwork.swift */; };
+		B1000000000000000000000A /* AvatarCropView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000A /* AvatarCropView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A20000000000000000000001 /* BadgeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgeApp.swift; sourceTree = "<group>"; };
+		A20000000000000000000002 /* BadgeEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgeEditorView.swift; sourceTree = "<group>"; };
+		A20000000000000000000003 /* BadgeArtwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgeArtwork.swift; sourceTree = "<group>"; };
+		A20000000000000000000004 /* BadgePayload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgePayload.swift; sourceTree = "<group>"; };
+		A20000000000000000000005 /* BadgeNFCWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgeNFCWriter.swift; sourceTree = "<group>"; };
+		A20000000000000000000006 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A20000000000000000000007 /* BadgeApp.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = BadgeApp.entitlements; sourceTree = "<group>"; };
+		A20000000000000000000008 /* BadgeApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = BadgeApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A20000000000000000000009 /* AvatarArtwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarArtwork.swift; sourceTree = "<group>"; };
+		A2000000000000000000000A /* AvatarCropView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarCropView.swift; sourceTree = "<group>"; };
+		B20000000000000000000008 /* BadgePreview.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = BadgePreview.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A40000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B40000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A30000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				A30000000000000000000002 /* BadgeApp */,
+				A30000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A30000000000000000000002 /* BadgeApp */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000001 /* BadgeApp.swift */,
+				A20000000000000000000002 /* BadgeEditorView.swift */,
+				A20000000000000000000003 /* BadgeArtwork.swift */,
+				A20000000000000000000004 /* BadgePayload.swift */,
+				A20000000000000000000005 /* BadgeNFCWriter.swift */,
+				A20000000000000000000009 /* AvatarArtwork.swift */,
+				A2000000000000000000000A /* AvatarCropView.swift */,
+				A20000000000000000000006 /* Info.plist */,
+				A20000000000000000000007 /* BadgeApp.entitlements */,
+			);
+			path = BadgeApp;
+			sourceTree = "<group>";
+		};
+		A30000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000008 /* BadgeApp.app */,
+				B20000000000000000000008 /* BadgePreview.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A50000000000000000000001 /* BadgeApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A60000000000000000000002 /* Build configuration list for PBXNativeTarget "BadgeApp" */;
+			buildPhases = (
+				A40000000000000000000001 /* Sources */,
+				A40000000000000000000002 /* Frameworks */,
+				A40000000000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BadgeApp;
+			productName = BadgeApp;
+			productReference = A20000000000000000000008 /* BadgeApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B50000000000000000000001 /* BadgePreview */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B60000000000000000000002 /* Build configuration list for PBXNativeTarget "BadgePreview" */;
+			buildPhases = (
+				B40000000000000000000001 /* Sources */,
+				B40000000000000000000002 /* Frameworks */,
+				B40000000000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BadgePreview;
+			productName = BadgePreview;
+			productReference = B20000000000000000000008 /* BadgePreview.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A50000000000000000000002 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					A50000000000000000000001 = {
+						CreatedOnToolsVersion = 16.0;
+						SystemCapabilities = {
+							com.apple.NearFieldCommunication = {
+								enabled = 1;
+							};
+						};
+					};
+				};
+			};
+			buildConfigurationList = A60000000000000000000001 /* Build configuration list for PBXProject "BadgeApp" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hans",
+				Base,
+			);
+			mainGroup = A30000000000000000000001;
+			productRefGroup = A30000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A50000000000000000000001 /* BadgeApp */,
+				B50000000000000000000001 /* BadgePreview */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A40000000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B40000000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A40000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000001 /* BadgeApp.swift in Sources */,
+				A10000000000000000000002 /* BadgeEditorView.swift in Sources */,
+				A10000000000000000000003 /* BadgeArtwork.swift in Sources */,
+				A10000000000000000000004 /* BadgePayload.swift in Sources */,
+				A10000000000000000000005 /* BadgeNFCWriter.swift in Sources */,
+				A10000000000000000000009 /* AvatarArtwork.swift in Sources */,
+				A1000000000000000000000A /* AvatarCropView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B40000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000001 /* BadgeApp.swift in Sources */,
+				B10000000000000000000002 /* BadgeEditorView.swift in Sources */,
+				B10000000000000000000003 /* BadgeArtwork.swift in Sources */,
+				B10000000000000000000004 /* BadgePayload.swift in Sources */,
+				B10000000000000000000005 /* BadgeNFCWriter.swift in Sources */,
+				B10000000000000000000009 /* AvatarArtwork.swift in Sources */,
+				B1000000000000000000000A /* AvatarCropView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A70000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A70000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		A70000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = BadgeApp/BadgeApp.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = V8Z6RYT945;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BadgeApp/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jeffrey.cc2630.BadgeApp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A70000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = BadgeApp/BadgeApp.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = V8Z6RYT945;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BadgeApp/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jeffrey.cc2630.BadgeApp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		B70000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = V8Z6RYT945;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "工牌预览";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jeffrey.cc2630.BadgePreview;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) BADGE_PREVIEW";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		B70000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = V8Z6RYT945;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "工牌预览";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jeffrey.cc2630.BadgePreview;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) BADGE_PREVIEW";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A60000000000000000000001 /* Build configuration list for PBXProject "BadgeApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A70000000000000000000001 /* Debug */,
+				A70000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A60000000000000000000002 /* Build configuration list for PBXNativeTarget "BadgeApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A70000000000000000000003 /* Debug */,
+				A70000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B60000000000000000000002 /* Build configuration list for PBXNativeTarget "BadgePreview" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B70000000000000000000003 /* Debug */,
+				B70000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A50000000000000000000002 /* Project object */;
+}
