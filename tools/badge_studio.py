@@ -131,35 +131,125 @@ def _draw_dotted_line(draw: ImageDraw.ImageDraw, x0: int, y: int, x1: int, step:
         draw.line((x, y, min(x + 1, x1), y), fill=0, width=1)
 
 
-def _crop_avatar(
-    av: Image.Image, zoom_pct: int, offset_x: int, offset_y: int
+def _crop_image(
+    av: Image.Image,
+    target_w: int,
+    target_h: int,
+    zoom_pct: int,
+    offset_x: int,
+    offset_y: int,
+    fit_mode: str = "cover",
 ) -> Image.Image:
-    """按 cover 缩放 + zoom + 偏移裁剪出 128x128 头像。"""
+    """按 fit_mode (cover/contain/stretch) + zoom + 偏移生成目标尺寸灰度图。"""
     w, h = av.size
     if w <= 0 or h <= 0:
-        return Image.new("L", (AVATAR_SIZE, AVATAR_SIZE), 255)
-    scale = max(AVATAR_SIZE / w, AVATAR_SIZE / h) * max(1.0, zoom_pct / 100.0)
-    sw = max(AVATAR_SIZE, int(round(w * scale)))
-    sh = max(AVATAR_SIZE, int(round(h * scale)))
+        return Image.new("L", (target_w, target_h), 255)
+
+    if fit_mode == "stretch":
+        return av.resize((target_w, target_h), Image.Resampling.LANCZOS)
+
+    if fit_mode == "contain":
+        scale = min(target_w / w, target_h / h) * max(0.5, zoom_pct / 100.0)
+        sw = max(1, int(round(w * scale)))
+        sh = max(1, int(round(h * scale)))
+        resized = av.resize((sw, sh), Image.Resampling.LANCZOS)
+        bg = Image.new("L", (target_w, target_h), 255)
+        paste_x = int(round((target_w - sw) / 2.0 + offset_x))
+        paste_y = int(round((target_h - sh) / 2.0 + offset_y))
+        bg.paste(resized, (paste_x, paste_y))
+        return bg
+
+    scale = max(target_w / w, target_h / h) * max(1.0, zoom_pct / 100.0)
+    sw = max(target_w, int(round(w * scale)))
+    sh = max(target_h, int(round(h * scale)))
     resized = av.resize((sw, sh), Image.Resampling.LANCZOS)
 
-    max_dx = (sw - AVATAR_SIZE) / 2.0
-    max_dy = (sh - AVATAR_SIZE) / 2.0
+    max_dx = (sw - target_w) / 2.0
+    max_dy = (sh - target_h) / 2.0
     dx = max(-max_dx, min(max_dx, float(offset_x)))
     dy = max(-max_dy, min(max_dy, float(offset_y)))
 
     left = int(round(max_dx - dx))
     top = int(round(max_dy - dy))
-    return resized.crop((left, top, left + AVATAR_SIZE, top + AVATAR_SIZE))
+    return resized.crop((left, top, left + target_w, top + target_h))
+
+
+def _crop_avatar(
+    av: Image.Image, zoom_pct: int, offset_x: int, offset_y: int, fit_mode: str = "cover"
+) -> Image.Image:
+    """按 fit_mode + zoom + 偏移裁剪出 128x128 头像。"""
+    return _crop_image(av, AVATAR_SIZE, AVATAR_SIZE, zoom_pct, offset_x, offset_y, fit_mode)
+
+
+def _process_bw_image(av: Image.Image, cfg: dict) -> Image.Image:
+    brightness = cfg.get("brightness", 100) / 100.0
+    contrast = cfg.get("contrast", 105) / 100.0
+    if brightness != 1.0:
+        av = ImageEnhance.Brightness(av).enhance(brightness)
+    if contrast != 1.0:
+        av = ImageEnhance.Contrast(av).enhance(contrast)
+
+    if cfg.get("dither", True):
+        return av.convert("1", dither=Image.Dither.FLOYDSTEINBERG)
+    th = cfg.get("threshold", 128)
+    return av.point(lambda p: 255 if p >= th else 0, mode="1")
 
 
 def render_badge_image(cfg: dict) -> Image.Image:
     """渲染 296x128 最终 1bpp 黑白图像（mode='1'）。"""
     canvas = Image.new("1", (SCREEN_W, SCREEN_H), 1)  # 1=白, 0=黑
-
-    # 1. 左侧 128x128 头像区
     avatar_path = cfg.get("avatar_path", "")
     border_style = cfg.get("border_style", "rounded")
+
+    # 全屏横图模式（296x128）
+    if cfg.get("display_mode", "badge") == "fullscreen":
+        if avatar_path and Path(avatar_path).is_file():
+            try:
+                av = Image.open(avatar_path).convert("L")
+                av = _crop_image(
+                    av,
+                    SCREEN_W,
+                    SCREEN_H,
+                    zoom_pct=cfg.get("avatar_zoom", 100),
+                    offset_x=cfg.get("avatar_offset_x", 0),
+                    offset_y=cfg.get("avatar_offset_y", 0),
+                    fit_mode=cfg.get("fit_mode", "cover"),
+                )
+                av_bw = _process_bw_image(av, cfg)
+                if border_style == "rounded":
+                    mask = Image.new("1", (SCREEN_W, SCREEN_H), 0)
+                    ImageDraw.Draw(mask).rounded_rectangle(
+                        (2, 2, SCREEN_W - 3, SCREEN_H - 3), radius=10, fill=1
+                    )
+                    canvas.paste(av_bw, (0, 0), mask)
+                    ImageDraw.Draw(canvas).rounded_rectangle(
+                        (2, 2, SCREEN_W - 3, SCREEN_H - 3), radius=10, outline=0, width=2
+                    )
+                else:
+                    canvas.paste(av_bw, (0, 0))
+                    if border_style == "square":
+                        ImageDraw.Draw(canvas).rectangle(
+                            (0, 0, SCREEN_W - 1, SCREEN_H - 1), outline=0, width=2
+                        )
+            except Exception:
+                pass
+        else:
+            draw = ImageDraw.Draw(canvas)
+            draw.rounded_rectangle(
+                (4, 4, SCREEN_W - 5, SCREEN_H - 5), radius=10, outline=0, width=1
+            )
+            f_hint = load_font(cfg.get("font_path", ""), 16)
+            draw.text(
+                (SCREEN_W // 2, SCREEN_H // 2),
+                "全屏横图模式 (296×128)\n请拖入或选择图片",
+                fill=0,
+                font=f_hint,
+                anchor="mm",
+                align="center",
+            )
+        return canvas
+
+    # 1. 左侧 128x128 头像区
     if avatar_path and Path(avatar_path).is_file():
         try:
             av = Image.open(avatar_path).convert("L")
@@ -168,19 +258,9 @@ def render_badge_image(cfg: dict) -> Image.Image:
                 zoom_pct=cfg.get("avatar_zoom", 100),
                 offset_x=cfg.get("avatar_offset_x", 0),
                 offset_y=cfg.get("avatar_offset_y", 0),
+                fit_mode=cfg.get("fit_mode", "cover"),
             )
-            brightness = cfg.get("brightness", 100) / 100.0
-            contrast = cfg.get("contrast", 105) / 100.0
-            if brightness != 1.0:
-                av = ImageEnhance.Brightness(av).enhance(brightness)
-            if contrast != 1.0:
-                av = ImageEnhance.Contrast(av).enhance(contrast)
-
-            if cfg.get("dither", True):
-                av_bw = av.convert("1", dither=Image.Dither.FLOYDSTEINBERG)
-            else:
-                th = cfg.get("threshold", 128)
-                av_bw = av.point(lambda p: 255 if p >= th else 0, mode="1")
+            av_bw = _process_bw_image(av, cfg)
 
             if border_style == "rounded":
                 mask = Image.new("1", (AVATAR_SIZE, AVATAR_SIZE), 0)
@@ -430,8 +510,11 @@ class PreviewLabel(QLabel):
         self.setStyleSheet("background: #e5e7eb; border: 1px solid #9ca3af;")
         self._dragging = False
         self._last_pos = None
+        self.full_drag_area = False
 
     def _in_avatar_area(self, pos) -> bool:
+        if self.full_drag_area:
+            return 4 <= pos.x() <= 4 + SCREEN_W * 2 and 4 <= pos.y() <= 4 + SCREEN_H * 2
         # 预览图居中显示，2倍放大，左侧 128*2=256 像素为头像区
         return 4 <= pos.x() <= 4 + AVATAR_SIZE * 2 and 4 <= pos.y() <= 4 + AVATAR_SIZE * 2
 
@@ -515,24 +598,34 @@ class BadgeStudio(QMainWindow):
         main_layout = QVBoxLayout(root)
         main_layout.setSpacing(10)
 
-        # 1. 顶部实时预览
-        preview_box = QGroupBox(
+        # 1. 顶部实时预览 + 显示模式切换
+        mode_row = QHBoxLayout()
+        mode_row.addWidget(QLabel("显示模式:"))
+        self.cmb_mode = QComboBox()
+        self.cmb_mode.addItem("工牌模式（左头像 + 右信息）", "badge")
+        self.cmb_mode.addItem("全屏横图模式（296×128 整屏图片）", "fullscreen")
+        self.cmb_mode.currentIndexChanged.connect(self._on_mode_changed)
+        mode_row.addWidget(self.cmb_mode)
+        mode_row.addStretch()
+        main_layout.addLayout(mode_row)
+
+        self.preview_box = QGroupBox(
             "实时墨水屏效果预览（296×128，2倍放大：左侧头像支持拖入图片、左键拖动位置、滚轮缩放）"
         )
-        pv_layout = QVBoxLayout(preview_box)
+        pv_layout = QVBoxLayout(self.preview_box)
         self.preview_label = PreviewLabel()
         self.preview_label.file_dropped.connect(self._set_avatar_path)
         self.preview_label.avatar_dragged.connect(self._on_avatar_dragged)
         self.preview_label.avatar_wheeled.connect(self._on_avatar_wheeled)
         pv_layout.addWidget(self.preview_label, alignment=Qt.AlignmentFlag.AlignCenter)
-        main_layout.addWidget(preview_box)
+        main_layout.addWidget(self.preview_box)
 
         # 2. 中部编辑区
         mid_layout = QHBoxLayout()
 
-        # 左：头像设置
-        av_group = QGroupBox("左侧头像 (128×128)")
-        av_layout = QVBoxLayout(av_group)
+        # 左：图像设置
+        self.av_group = QGroupBox("左侧头像 (128×128)")
+        av_layout = QVBoxLayout(self.av_group)
 
         av_btn_row = QHBoxLayout()
         btn_pick = QPushButton("选择头像...")
@@ -556,6 +649,13 @@ class BadgeStudio(QMainWindow):
         self.chk_dither.stateChanged.connect(self._update_preview)
         av_form.addRow(self.chk_dither)
 
+        self.cmb_fit = QComboBox()
+        self.cmb_fit.addItem("铺满裁剪（推荐，不留白）", "cover")
+        self.cmb_fit.addItem("完整居中（保留全图，自动留白）", "contain")
+        self.cmb_fit.addItem("拉伸填满（保留全图，轻微变形）", "stretch")
+        self.cmb_fit.currentIndexChanged.connect(self._update_preview)
+        av_form.addRow("缩放方式:", self.cmb_fit)
+
         self.sld_zoom = self._make_slider(100, 300, 100)
         av_form.addRow("缩放(%):", self.sld_zoom)
 
@@ -576,11 +676,11 @@ class BadgeStudio(QMainWindow):
         av_form.addRow("头像边框:", self.cmb_border)
 
         av_layout.addLayout(av_form)
-        mid_layout.addWidget(av_group, 1)
+        mid_layout.addWidget(self.av_group, 1)
 
         # 右：个人信息（字段名与内容均可编辑）
-        info_group = QGroupBox("右侧个人信息 (168×128，字段名和内容均可修改)")
-        info_form = QFormLayout(info_group)
+        self.info_group = QGroupBox("右侧个人信息 (168×128，字段名和内容均可修改)")
+        info_form = QFormLayout(self.info_group)
 
         name_row = QHBoxLayout()
         self.ed_name = QLineEdit("张三")
@@ -651,7 +751,7 @@ class BadgeStudio(QMainWindow):
         font_row.addWidget(btn_font)
         info_form.addRow("字体:", font_row)
 
-        mid_layout.addWidget(info_group, 1)
+        mid_layout.addWidget(self.info_group, 1)
         main_layout.addLayout(mid_layout)
 
         # 3. 底部串口与操作栏
@@ -721,8 +821,26 @@ class BadgeStudio(QMainWindow):
             self.cmb_font.addItem(Path(path).name, path)
             self.cmb_font.setCurrentIndex(self.cmb_font.count() - 1)
 
+    def _on_mode_changed(self) -> None:
+        is_full = self.cmb_mode.currentData() == "fullscreen"
+        self.preview_label.full_drag_area = is_full
+        self.info_group.setEnabled(not is_full)
+        if is_full:
+            self.preview_box.setTitle(
+                "实时墨水屏效果预览（296×128 全屏横图：支持拖入图片、左键拖动位置、滚轮缩放）"
+            )
+            self.av_group.setTitle("全屏横图设置 (296×128)")
+        else:
+            self.preview_box.setTitle(
+                "实时墨水屏效果预览（296×128，2倍放大：左侧头像支持拖入图片、左键拖动位置、滚轮缩放）"
+            )
+            self.av_group.setTitle("左侧头像 (128×128)")
+        self._update_preview()
+
     def _collect_cfg(self) -> dict:
         return {
+            "display_mode": self.cmb_mode.currentData(),
+            "fit_mode": self.cmb_fit.currentData(),
             "avatar_path": self.avatar_path,
             "avatar_zoom": self.sld_zoom.value(),
             "avatar_offset_x": self.avatar_offset_x,
@@ -747,6 +865,12 @@ class BadgeStudio(QMainWindow):
         }
 
     def _apply_cfg(self, cfg: dict) -> None:
+        idx_mode = self.cmb_mode.findData(cfg.get("display_mode", "badge"))
+        if idx_mode >= 0:
+            self.cmb_mode.setCurrentIndex(idx_mode)
+        idx_fit = self.cmb_fit.findData(cfg.get("fit_mode", "cover"))
+        if idx_fit >= 0:
+            self.cmb_fit.setCurrentIndex(idx_fit)
         self._set_avatar_path(cfg.get("avatar_path", ""), update=False)
         self.sld_zoom.setValue(cfg.get("avatar_zoom", 100))
         self.avatar_offset_x = int(cfg.get("avatar_offset_x", 0))
